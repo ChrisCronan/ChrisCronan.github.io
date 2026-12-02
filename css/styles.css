@@ -461,3 +461,17 @@ p { margin: 0 0 1.1em; }
 .photo-story { float: right; width: 44%; max-width: 13rem; margin: 0.35rem 0 1rem 1.25rem; padding: 0.4rem 0.4rem 0.25rem; }
 .photo-story figcaption { font-size: 0.65rem; letter-spacing: 0.07em; }
 .prose::after { content: ""; display: block; clear: both; }
+
+/* ---------- Who-line + book page (Dec 2026) ---------- */
+.who-line { font-family: var(--font-slab); font-size: 1.1rem; line-height: 1.5; font-weight: 600; letter-spacing: -0.01em; color: var(--pine-dark); max-width: 34rem; margin: 0 0 1.1rem; padding-left: 0.9rem; border-left: 3px solid var(--rust); }
+.who-line cite { font-style: normal; }
+.hero-text > p.who-line { color: var(--pine-dark); max-width: 34rem; }
+.crumbs { margin: 0 0 1.25rem; font-size: 1rem; color: var(--muted); }
+.crumbs a { font-weight: 600; }
+.page-book-hero { padding: 3.5rem 0 3rem; }
+.page-book-hero h1 { margin-bottom: 0.3em; }
+.page-book-hero .book-meta { margin: 0 0 1.5rem; }
+.bits-sample { margin: 1.5rem 0 0; padding: 0; list-style: none; max-width: var(--measure); }
+.bits-sample li { margin: 0 0 1.25rem; padding-left: 1rem; border-left: 3px solid var(--rust); }
+.bits-sample strong { display: block; font-family: var(--font-slab); font-size: 1.15rem; color: var(--pine-dark); letter-spacing: -0.01em; }
+.site-nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 0.3em; }
