@@ -475,3 +475,10 @@ p { margin: 0 0 1.1em; }
 .bits-sample li { margin: 0 0 1.25rem; padding-left: 1rem; border-left: 3px solid var(--rust); }
 .bits-sample strong { display: block; font-family: var(--font-slab); font-size: 1.15rem; color: var(--pine-dark); letter-spacing: -0.01em; }
 .site-nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 0.3em; }
+
+/* ---------- What I do now + timber photo (Dec 2026) ---------- */
+.now-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem 1rem; margin: 1.5rem 0; padding: 1rem 0; list-style: none; border-top: 1px solid rgba(15, 31, 24, 0.25); border-bottom: 1px solid rgba(15, 31, 24, 0.25); max-width: var(--measure); }
+.now-facts li { font-size: 0.9rem; line-height: 1.25; color: var(--muted); font-weight: 600; letter-spacing: 0.02em; }
+.now-facts strong { display: block; font-family: var(--font-slab); font-size: 2rem; line-height: 1.1; color: var(--rust); letter-spacing: -0.02em; }
+.photo-strip .photo-timber { max-width: 22rem; width: 100%; margin: 0 auto; }
+@media (min-width: 40rem) { .photo-strip .photo-timber { grid-column: 1 / -1; } }
