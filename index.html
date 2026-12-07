@@ -29,6 +29,7 @@
   <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
   <link rel="preload" href="/fonts/roboto-slab.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" type="image/avif" imagesrcset="/img/photos/hero-sunrise-480.avif 480w, /img/photos/hero-sunrise-800.avif 800w, /img/photos/hero-sunrise-1200.avif 1200w, /img/photos/hero-sunrise-1400.avif 1400w" imagesizes="(max-width: 26rem) calc(100vw - 3.8rem), 336px" fetchpriority="high">
   <link rel="stylesheet" href="/css/styles.css">
   <script type="application/ld+json">
 {
@@ -141,8 +142,9 @@
         <!-- PHOTO SLOT: hero portrait of Chris outdoors (4:5). Hunting sunrise, used here so the top of the page isn't an empty frame. -->
         <figure class="photo photo-hero" data-photo-slot="hero">
           <picture>
-            <source srcset="/img/photos/hero-sunrise.webp" type="image/webp">
-            <img src="/img/photos/hero-sunrise.jpg" width="1400" height="1750" decoding="async" alt="Chris in a cap and sunglasses at sunrise in an open field.">
+            <source srcset="/img/photos/hero-sunrise-480.avif 480w, /img/photos/hero-sunrise-800.avif 800w, /img/photos/hero-sunrise-1200.avif 1200w, /img/photos/hero-sunrise-1400.avif 1400w" sizes="(max-width: 26rem) calc(100vw - 3.8rem), 336px" type="image/avif">
+            <source srcset="/img/photos/hero-sunrise-480.webp 480w, /img/photos/hero-sunrise-800.webp 800w, /img/photos/hero-sunrise-1200.webp 1200w, /img/photos/hero-sunrise-1400.webp 1400w" sizes="(max-width: 26rem) calc(100vw - 3.8rem), 336px" type="image/webp">
+            <img src="/img/photos/hero-sunrise.jpg" srcset="/img/photos/hero-sunrise-480.jpg 480w, /img/photos/hero-sunrise-800.jpg 800w, /img/photos/hero-sunrise-1200.jpg 1200w, /img/photos/hero-sunrise.jpg 1400w" sizes="(max-width: 26rem) calc(100vw - 3.8rem), 336px" width="1400" height="1750" decoding="async" fetchpriority="high" alt="Chris in a cap and sunglasses at sunrise in an open field.">
           </picture>
           <figcaption>Me, outside. Where I’d rather be.</figcaption>
         </figure>
@@ -178,8 +180,9 @@
           <!-- PHOTO SLOT: story print (B, motorcycle), floated beside this paragraph. -->
           <figure class="photo photo-story" data-photo-slot="story">
             <picture>
-              <source srcset="/img/photos/story-ride-nc.webp" type="image/webp">
-              <img src="/img/photos/story-ride-nc.jpg" width="1000" height="1250" loading="lazy" decoding="async" alt="Chris in a riding jacket with the mountains behind him.">
+              <source srcset="/img/photos/story-ride-nc-480.avif 480w, /img/photos/story-ride-nc-800.avif 800w, /img/photos/story-ride-nc-1000.avif 1000w" sizes="(max-width: 52rem) 40vw, 190px" type="image/avif">
+              <source srcset="/img/photos/story-ride-nc-480.webp 480w, /img/photos/story-ride-nc-800.webp 800w, /img/photos/story-ride-nc-1000.webp 1000w" sizes="(max-width: 52rem) 40vw, 190px" type="image/webp">
+              <img src="/img/photos/story-ride-nc.jpg" srcset="/img/photos/story-ride-nc-480.jpg 480w, /img/photos/story-ride-nc-800.jpg 800w, /img/photos/story-ride-nc.jpg 1000w" sizes="(max-width: 52rem) 40vw, 190px" width="1000" height="1250" loading="lazy" decoding="async" alt="Chris in a riding jacket with the mountains behind him.">
             </picture>
             <figcaption>Riding the mountains in North Carolina.</figcaption>
           </figure>
@@ -244,22 +247,25 @@
       <div class="container photo-strip" role="list" aria-label="Photos from outside">
         <figure class="photo" role="listitem" data-photo-slot="outside-1">
           <picture>
-            <source srcset="/img/photos/outside-bouldering.webp" type="image/webp">
-            <img src="/img/photos/outside-bouldering.jpg" width="800" height="1067" loading="lazy" decoding="async" alt="Chris bouldering on a big rock under oak trees.">
+            <source srcset="/img/photos/outside-bouldering-480.avif 480w, /img/photos/outside-bouldering-800.avif 800w" sizes="(min-width: 40rem) 330px, calc(100vw - 1rem)" type="image/avif">
+            <source srcset="/img/photos/outside-bouldering-480.webp 480w, /img/photos/outside-bouldering-800.webp 800w" sizes="(min-width: 40rem) 330px, calc(100vw - 1rem)" type="image/webp">
+            <img src="/img/photos/outside-bouldering.jpg" srcset="/img/photos/outside-bouldering-480.jpg 480w, /img/photos/outside-bouldering.jpg 800w" sizes="(min-width: 40rem) 330px, calc(100vw - 1rem)" width="800" height="1067" loading="lazy" decoding="async" alt="Chris bouldering on a big rock under oak trees.">
           </picture>
           <figcaption>Bouldering in Austin with a friend.</figcaption>
         </figure>
         <figure class="photo" role="listitem" data-photo-slot="outside-3">
           <picture>
-            <source srcset="/img/photos/outside-ranch.webp" type="image/webp">
-            <img src="/img/photos/outside-ranch.jpg" width="800" height="1067" loading="lazy" decoding="async" alt="Chris in a cowboy hat and safety gear with a chainsaw, standing among trees.">
+            <source srcset="/img/photos/outside-ranch-480.avif 480w, /img/photos/outside-ranch-800.avif 800w" sizes="(min-width: 40rem) 330px, calc(100vw - 1rem)" type="image/avif">
+            <source srcset="/img/photos/outside-ranch-480.webp 480w, /img/photos/outside-ranch-800.webp 800w" sizes="(min-width: 40rem) 330px, calc(100vw - 1rem)" type="image/webp">
+            <img src="/img/photos/outside-ranch.jpg" srcset="/img/photos/outside-ranch-480.jpg 480w, /img/photos/outside-ranch.jpg 800w" sizes="(min-width: 40rem) 330px, calc(100vw - 1rem)" width="800" height="1067" loading="lazy" decoding="async" alt="Chris in a cowboy hat and safety gear with a chainsaw, standing among trees.">
           </picture>
           <figcaption>Work around the ranch. It’s never really finished.</figcaption>
         </figure>
         <figure class="photo photo-timber" role="listitem" data-photo-slot="outside-timber">
           <picture>
-            <source srcset="/img/photos/timber-stand.webp" type="image/webp">
-            <img src="/img/photos/timber-stand.jpg" width="900" height="1200" loading="lazy" decoding="async" alt="Chris in a cowboy hat, gloves, and orange chainsaw chaps, holding a chainsaw in a stand of trees.">
+            <source srcset="/img/photos/timber-stand-480.avif 480w, /img/photos/timber-stand-800.avif 800w, /img/photos/timber-stand-900.avif 900w" sizes="(min-width: 40rem) 336px, min(336px, calc(100vw - 1rem))" type="image/avif">
+            <source srcset="/img/photos/timber-stand-480.webp 480w, /img/photos/timber-stand-800.webp 800w, /img/photos/timber-stand-900.webp 900w" sizes="(min-width: 40rem) 336px, min(336px, calc(100vw - 1rem))" type="image/webp">
+            <img src="/img/photos/timber-stand.jpg" srcset="/img/photos/timber-stand-480.jpg 480w, /img/photos/timber-stand-800.jpg 800w, /img/photos/timber-stand.jpg 900w" sizes="(min-width: 40rem) 336px, min(336px, calc(100vw - 1rem))" width="900" height="1200" loading="lazy" decoding="async" alt="Chris in a cowboy hat, gloves, and orange chainsaw chaps, holding a chainsaw in a stand of trees.">
           </picture>
           <figcaption>Clearing timber.</figcaption>
         </figure>
@@ -272,8 +278,9 @@
         <!-- PHOTO SLOT 5 of 5: "with people" (teaching, mentoring, a team). Nothing from inside a workplace. -->
         <figure class="photo photo-people" data-photo-slot="people">
           <picture>
-            <source srcset="/img/photos/people-cookoff.webp" type="image/webp">
-            <img src="/img/photos/people-cookoff.jpg" width="1200" height="2060" loading="lazy" decoding="async" alt="Chris in a cowboy hat and apron cooking at a charity cook-off.">
+            <source srcset="/img/photos/people-cookoff-480.avif 480w, /img/photos/people-cookoff-800.avif 800w, /img/photos/people-cookoff-1200.avif 1200w" sizes="(max-width: 26rem) calc(100vw - 3.8rem), 336px" type="image/avif">
+            <source srcset="/img/photos/people-cookoff-480.webp 480w, /img/photos/people-cookoff-800.webp 800w, /img/photos/people-cookoff-1200.webp 1200w" sizes="(max-width: 26rem) calc(100vw - 3.8rem), 336px" type="image/webp">
+            <img src="/img/photos/people-cookoff.jpg" srcset="/img/photos/people-cookoff-480.jpg 480w, /img/photos/people-cookoff-800.jpg 800w, /img/photos/people-cookoff.jpg 1200w" sizes="(max-width: 26rem) calc(100vw - 3.8rem), 336px" width="1200" height="2060" loading="lazy" decoding="async" alt="Chris in a cowboy hat and apron cooking at a charity cook-off.">
           </picture>
           <figcaption>Cooking at a charity burger cook-off in Bastrop.</figcaption>
         </figure>
@@ -326,7 +333,8 @@
           <li class="work-item">
             <figure class="work-figure photo">
               <picture>
-                <source srcset="/img/portfolio/honda-vacuum-attachment-fig2.webp" type="image/webp">
+                <source srcset="/img/portfolio/honda-vacuum-attachment-fig2-480.avif 480w, /img/portfolio/honda-vacuum-attachment-fig2-800.avif 800w, /img/portfolio/honda-vacuum-attachment-fig2-1200.avif 1200w" sizes="(max-width: 36rem) calc(100vw - 3.8rem), 528px" type="image/avif">
+                <source srcset="/img/portfolio/honda-vacuum-attachment-fig2-480.webp 480w, /img/portfolio/honda-vacuum-attachment-fig2-800.webp 800w, /img/portfolio/honda-vacuum-attachment-fig2-1200.webp 1200w" sizes="(max-width: 36rem) calc(100vw - 3.8rem), 528px" type="image/webp">
                 <img src="/img/portfolio/honda-vacuum-attachment-fig2.png" width="1200" height="647" loading="lazy" decoding="async" alt="Patent drawing (FIG. 2) of the vacuum attachment">
               </picture>
               <figcaption>FIG. 2, US 2021/0282609 A1</figcaption>
@@ -343,14 +351,16 @@
             <div class="work-figure work-figure-pair">
               <figure class="photo">
                 <picture>
-                  <source srcset="/img/portfolio/h2-safety-panel-wiring.webp" type="image/webp">
-                  <img src="/img/portfolio/h2-safety-panel-wiring.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="Inside the opened safety control panel: relays, terminal blocks, and a power supply, with neatly routed blue wiring running to the alarm lamps and switches on the door.">
+                  <source srcset="/img/portfolio/h2-safety-panel-wiring-480.avif 480w, /img/portfolio/h2-safety-panel-wiring-800.avif 800w, /img/portfolio/h2-safety-panel-wiring-1200.avif 1200w" sizes="(max-width: 36rem) calc((100vw - 3.8rem) * 0.58), 310px" type="image/avif">
+                  <source srcset="/img/portfolio/h2-safety-panel-wiring-480.webp 480w, /img/portfolio/h2-safety-panel-wiring-800.webp 800w, /img/portfolio/h2-safety-panel-wiring-1200.webp 1200w" sizes="(max-width: 36rem) calc((100vw - 3.8rem) * 0.58), 310px" type="image/webp">
+                  <img src="/img/portfolio/h2-safety-panel-wiring.jpg" srcset="/img/portfolio/h2-safety-panel-wiring-480.jpg 480w, /img/portfolio/h2-safety-panel-wiring-800.jpg 800w, /img/portfolio/h2-safety-panel-wiring.jpg 1200w" sizes="(max-width: 36rem) calc((100vw - 3.8rem) * 0.58), 310px" width="1200" height="900" loading="lazy" decoding="async" alt="Inside the opened safety control panel: relays, terminal blocks, and a power supply, with neatly routed blue wiring running to the alarm lamps and switches on the door.">
                 </picture>
               </figure>
               <figure class="photo photo-small">
                 <picture>
-                  <source srcset="/img/portfolio/h2-safety-panel-front.webp" type="image/webp">
-                  <img src="/img/portfolio/h2-safety-panel-front.jpg" width="740" height="1021" loading="lazy" decoding="async" alt="Front of the gas safety panel: red flammable gas alarm lamps, amber warning lamps, green normal lamps, an alarm silence button, gas-on indicators for each bay, and a keyed emergency stop.">
+                  <source srcset="/img/portfolio/h2-safety-panel-front-480.avif 480w, /img/portfolio/h2-safety-panel-front-740.avif 740w" sizes="(max-width: 36rem) calc((100vw - 3.8rem) * 0.36), 190px" type="image/avif">
+                  <source srcset="/img/portfolio/h2-safety-panel-front-480.webp 480w, /img/portfolio/h2-safety-panel-front-740.webp 740w" sizes="(max-width: 36rem) calc((100vw - 3.8rem) * 0.36), 190px" type="image/webp">
+                  <img src="/img/portfolio/h2-safety-panel-front.jpg" srcset="/img/portfolio/h2-safety-panel-front-480.jpg 480w, /img/portfolio/h2-safety-panel-front.jpg 740w" sizes="(max-width: 36rem) calc((100vw - 3.8rem) * 0.36), 190px" width="740" height="1021" loading="lazy" decoding="async" alt="Front of the gas safety panel: red flammable gas alarm lamps, amber warning lamps, green normal lamps, an alarm silence button, gas-on indicators for each bay, and a keyed emergency stop.">
                 </picture>
               </figure>
             </div>
