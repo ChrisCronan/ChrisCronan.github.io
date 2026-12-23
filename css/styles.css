@@ -294,6 +294,9 @@ p { margin: 0 0 1.1em; }
 /* ---------- Sections ---------- */
 .section { padding: 4rem 0; }
 .section-stone { background: var(--stone); }
+/* Links on the stone background: darker rust so text meets WCAG AA (4.79:1 vs 3.97:1). */
+.section-stone { --rust: #752b08; }
+.section-stone a:not(.btn) { color: var(--rust); }
 .section-stone .photo-placeholder { background-color: #b7a57a; }
 .section-note { color: var(--muted); font-size: 1.1rem; margin-top: -0.4rem; }
 .section-cta { margin-top: 1.5rem; }
