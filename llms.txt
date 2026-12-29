@@ -1,10 +1,10 @@
 # Chris Cronan
 
-> Engineer, leader, and mentor. NPI & Technical Program Portfolio Leader at Tesla, U.S. Marine Corps veteran, and author of the forthcoming book *Leadership Bits: Quick Thoughts for Clearer Leadership*.
+> Engineer, leader, and mentor. NPI & Technical Program Portfolio Leader at Tesla, U.S. Marine Corps veteran, and author of the upcoming book *Leadership Bits: Quick Thoughts for Clearer Leadership*.
 
 ## Pages
 - [Home](https://chriscronan.com/): Bio, current role, leadership principles, selected engineering work, and contact form.
-- [The Book — Leadership Bits: Quick Thoughts for Clearer Leadership](https://chriscronan.com/book/): Forthcoming collection of short leadership thoughts, each with the story behind it and what it means.
+- [The Book: Leadership Bits: Quick Thoughts for Clearer Leadership](https://chriscronan.com/book/): Upcoming collection of short leadership thoughts, each with the story behind it and what it means.
 
 ## Background (public summary)
 - Current role: NPI & Technical Program Portfolio Leader at Tesla (since 2021), leading 26 direct reports inside a 100+ person organization across three programs.
