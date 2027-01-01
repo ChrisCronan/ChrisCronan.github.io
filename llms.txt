@@ -7,7 +7,7 @@
 - [The Book: Leadership Bits: Quick Thoughts for Clearer Leadership](https://chriscronan.com/book/): Upcoming collection of short leadership thoughts, each with the story behind it and what it means.
 
 ## Background (public summary)
-- Current role: NPI & Technical Program Portfolio Leader at Tesla (since 2021), leading 26 direct reports inside a 100+ person organization across three programs.
+- Current role: NPI & Technical Program Portfolio Leader at Tesla (since 2021), leading a 100+ person organization across three programs.
 - Prior engineering and leadership roles at Honda, Stäubli, and DNS Electronics.
 - U.S. Marine Corps veteran.
 - Education: MS in Engineering Management, Ohio University.
