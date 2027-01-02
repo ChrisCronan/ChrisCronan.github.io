@@ -34,8 +34,10 @@ What it does
   * Writes DIR/data/leadershipbits-posts.json (normalized) and rewrites the block
     between <!-- X-FEED:START --> and <!-- X-FEED:END --> in DIR/index.html with
     static HTML cards (works with JavaScript off; no third-party scripts).
+  * Also writes DIR/feed.xml (Atom) and refreshes the separate POST-SCHEMA JSON-LD
+    block in DIR/index.html from the same posts.
   * DIR defaults to the site root that contains this scripts/ folder.
-  * Idempotent: running it twice on the same input leaves both files byte-identical.
+  * Idempotent: running it twice on the same input leaves all files byte-identical.
     If fewer than --count usable posts are found it exits non-zero and changes nothing.
   * Exit code 0 = ok (prints "updated" or "unchanged"), 1 = error.
 """
@@ -48,6 +50,9 @@ import sys
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
+SCHEMA_START = "<!-- POST-SCHEMA:START -->"
+SCHEMA_END = "<!-- POST-SCHEMA:END -->"
+SITE = "https://chriscronan.com"
 START = "<!-- X-FEED:START -->"
 END = "<!-- X-FEED:END -->"
 HANDLE = "LeadershipBits"
@@ -136,7 +141,8 @@ def normalize(posts, count):
             continue
         seen.add(pid)
         dt = parse_time(p.get("created_at"))
-        m = p.get("public_metrics") or {}
+        # Normalized files store counts at the top level; preserve them on a refresh.
+        m = p.get("public_metrics") or {"like_count": p.get("likes"), "repost_count": p.get("reposts")}
         item = {
             "id": pid,
             "url": f"https://x.com/{HANDLE}/status/{pid}",
@@ -179,6 +185,76 @@ def render(items):
     return "\n".join(lines)
 
 
+def feed_title(it):
+    # Use the post's own opening sentence; shorten only when it is very long.
+    first = re.split(r"(?<=[.!?])\s+|\n", it["text"].strip(), maxsplit=1)[0]
+    if len(first) > 120:
+        first = first[:117].rsplit(" ", 1)[0].rstrip(" ,;:") + "..."
+    return first
+
+
+def feed_stamp(it):
+    dt = parse_time(it.get("created_at"))
+    if dt is None:
+        raise ValueError("post " + str(it.get("id")) + " has no created_at; Atom requires a date")
+    if dt.tzinfo is None:
+        raise ValueError("post " + str(it.get("id")) + " has a created_at without a time zone")
+    return dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def render_atom(items):
+    def x(value):
+        return html.escape(str(value), quote=True)
+
+    updated = max(feed_stamp(it) for it in items)
+    lines = [
+        '<?xml version="1.0" encoding="utf-8"?>',
+        '<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">',
+        '  <title>Leadership Bits by Chris Cronan</title>',
+        '  <subtitle>Short leadership thoughts from Chris Cronan, posted as @LeadershipBits.</subtitle>',
+        f'  <id>{SITE}/feed.xml</id>',
+        f'  <link rel="self" type="application/atom+xml" href="{SITE}/feed.xml"/>',
+        f'  <link rel="alternate" type="text/html" href="{SITE}/#follow"/>',
+        f'  <updated>{updated}</updated>',
+        f'  <author><name>Chris Cronan</name><uri>{SITE}/</uri></author>',
+    ]
+    for it in items:
+        stamp = feed_stamp(it)
+        lines += [
+            '  <entry>',
+            f'    <title>{x(feed_title(it))}</title>',
+            f'    <id>{x(it["url"])}</id>',
+            f'    <link rel="alternate" type="text/html" href="{x(it["url"])}"/>',
+            f'    <published>{stamp}</published>',
+            f'    <updated>{stamp}</updated>',
+            f'    <content type="text">{x(it["text"])}</content>',
+            '  </entry>',
+        ]
+    lines.append('</feed>')
+    return "\n".join(lines) + "\n"
+
+
+def render_schema(items):
+    graph = []
+    for it in items:
+        graph.append({
+            "@type": "SocialMediaPosting",
+            "@id": f'{SITE}/#leadershipbits-{it["id"]}',
+            "url": it["url"],
+            "headline": feed_title(it),
+            "articleBody": it["text"],
+            "datePublished": feed_stamp(it),
+            "author": {"@id": f"{SITE}/#chris"},
+            "isPartOf": {"@id": f"{SITE}/#profilepage"},
+            "inLanguage": "en",
+        })
+    data = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=2)
+    # Keep post text from closing the script element.
+    for ch in "<>&":
+        data = data.replace(ch, chr(92) + "u%04x" % ord(ch))
+    return SCHEMA_START + '\n  <script type="application/ld+json">\n' + data + '\n  </script>\n  ' + SCHEMA_END
+
+
 def main():
     ap = argparse.ArgumentParser(description="Refresh the @LeadershipBits post cards on chriscronan.com.")
     ap.add_argument("posts_json")
@@ -203,6 +279,21 @@ def main():
     s = page.index(START)
     e = page.index(END) + len(END)
     new_page = page[:s] + render(items) + page[e:]
+    try:
+        atom = render_atom(items)
+        schema = render_schema(items)
+        starts, ends = new_page.count(SCHEMA_START), new_page.count(SCHEMA_END)
+        if starts == 1 and ends == 1 and new_page.index(SCHEMA_START) < new_page.index(SCHEMA_END):
+            a_pos = new_page.index(SCHEMA_START)
+            b_pos = new_page.index(SCHEMA_END) + len(SCHEMA_END)
+            new_page = new_page[:a_pos] + schema + new_page[b_pos:]
+        elif starts == 0 and ends == 0 and "</head>" in new_page:
+            new_page = new_page.replace("</head>", "  " + schema + "\n</head>", 1)
+        else:
+            raise ValueError("cannot place POST-SCHEMA block in " + index_path)
+    except ValueError as err:
+        print(f"error: {err}; nothing changed", file=sys.stderr)
+        return 1
     newest = items[0].get("created_at")
     new_data = json.dumps({
         "account": HANDLE,
@@ -215,15 +306,22 @@ def main():
         with open(data_path, encoding="utf-8") as f:
             old_data = f.read()
 
-    changed = (new_page != page) or (new_data != old_data)
+    feed_path = os.path.join(a.site, "feed.xml")
+    outputs = [(index_path, new_page), (data_path, new_data), (feed_path, atom)]
+    pending = []
+    for path, content in outputs:
+        old = None
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as f:
+                old = f.read()
+        if old != content:
+            pending.append((path, content))
+    changed = bool(pending)
     if not a.dry_run and changed:
         os.makedirs(os.path.dirname(data_path), exist_ok=True)
-        if new_page != page:
-            with open(index_path, "w", encoding="utf-8") as f:
-                f.write(new_page)
-        if new_data != old_data:
-            with open(data_path, "w", encoding="utf-8") as f:
-                f.write(new_data)
+        for path, content in pending:
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(content)
     print(("updated" if changed else "unchanged") + (" (dry run)" if a.dry_run else "")
           + f": {len(items)} posts, newest {newest}")
     return 0
